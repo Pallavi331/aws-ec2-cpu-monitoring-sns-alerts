@@ -195,27 +195,27 @@ CloudWatch provides CPU utilization information that helps administrators unders
 
 ### 1. Lambda
 
-![Lambda](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/Lambda.png)
+![Lambda](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/Lambda)
 
 ### 2. Mail Notification
 
-![Mail](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/mail.png)
+![Mail Notification](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/mail)
 
 ### 3. S3
 
-![S3](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/S3.png)
+![S3](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/S3)
 
 ### 4. SNS
 
-![SNS](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/sns.png)
+![SNS](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/sns)
 
 ### 5. CloudFormation Drift
 
-![CloudFormation Drift](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/CloudFormation-Drifts.png)
+![CloudFormation Drift](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/CloudFormation-Drifts)
 
 ### 6. CloudFormation Stack
 
-![CloudFormation Stack](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/CloudFormation-stack.png)
+![CloudFormation Stack](https://raw.githubusercontent.com/Pallavi331/aws-ec2-cpu-monitoring-sns-alerts/main/CloudFormation-stack)
 
 ---
 

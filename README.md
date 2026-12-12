@@ -1,4 +1,4 @@
-# aws-ec2-cpu-monitoring-sns-alerts
+AWS EC2 CPU Monitoring & SNS Email Alerting
 STEP-1: PROJECT CONFIGURATION
 Configuration	Requirement
 Project name	AWS EC2 CPU Monitoring & SNS Email Alerting
@@ -13,11 +13,10 @@ Project objective	Monitor EC2 CPU usage and send an email alert when the configu
 
 
 STEP-2: REAL-WORLD SCENARIO
-In a real-world environment, administrators need to monitor the performance of cloud servers to ensure that applications run smoothly. High CPU utilization may affect application performance and can indicate that a server is under heavy load.
+In a real-world environment, administrators need to monitor cloud server performance to ensure that applications run smoothly. High CPU utilization may affect application performance and can indicate that a server is under heavy load.
 
 In this project, an Amazon EC2 instance is monitored using Amazon CloudWatch. A CloudWatch alarm checks the CPU utilization metric against a configured threshold. When CPU utilization reaches the threshold, the alarm sends a notification to an Amazon SNS topic. SNS then delivers an email notification to the subscribed email address.
-
-The objective of this project is to:
+Project objectives
 - Launch an EC2 instance.
 - Monitor CPU utilization using CloudWatch.
 - Create a CloudWatch alarm based on a CPU threshold.
@@ -26,21 +25,37 @@ The objective of this project is to:
 - Generate CPU load on the EC2 instance for testing.
 - Verify that the alarm is triggered and the email notification is received.
 STEP-3: ARCHITECTURE
-Architecture Workflow
-Amazon EC2 Instance
-        |
-        v
-CloudWatch CPU Utilization Metric
-        |
-        v
-CloudWatch Alarm
-        |
-        v
-Amazon SNS Topic
-        |
-        v
-Email Notification
-Application Workflow
+Architecture workflow
++----------------------+
+|   Amazon EC2         |
+|   Instance           |
++----------+-----------+
+           |
+           | CPU utilization metric
+           v
++----------------------+
+|   Amazon             |
+|   CloudWatch         |
++----------+-----------+
+           |
+           | Evaluates threshold
+           v
++----------------------+
+|   CloudWatch Alarm   |
++----------+-----------+
+           |
+           | Alarm notification
+           v
++----------------------+
+|   Amazon SNS Topic   |
++----------+-----------+
+           |
+           | Email notification
+           v
++----------------------+
+|   Email Inbox        |
++----------------------+
+Application workflow
 1. An EC2 instance is launched in AWS.
 2. Amazon CloudWatch collects the EC2 CPU utilization metric.
 3. A CloudWatch alarm evaluates CPU utilization against the configured threshold.
@@ -49,7 +64,7 @@ Application Workflow
 6. The CloudWatch alarm sends a notification to the configured SNS topic.
 7. Amazon SNS delivers an email to the confirmed subscriber.
 STEP-4: IDENTIFY THE REQUIRED AWS SERVICES
-No.	AWS Service	Purpose
+No.	AWS service	Purpose
 1	Amazon EC2	Provides the virtual server to be monitored.
 2	Amazon CloudWatch	Collects and displays CPU utilization metrics.
 3	CloudWatch Alarm	Checks CPU utilization against the configured threshold.
@@ -64,7 +79,7 @@ STEP-5: CREATE THE EC2 INSTANCE
 4. Select the required Amazon Machine Image (AMI) and instance type.
 5. Configure the required instance settings and security group.
 6. Launch the instance and wait until it is running.
-7. Confirm that the instance is available in the EC2 Instances page.
+7. Confirm that the instance is available on the EC2 Instances page.
 STEP-6: CONFIGURE CLOUDWATCH CPU MONITORING
 1. Open the Amazon CloudWatch service.
 2. Navigate to Metrics.
@@ -82,6 +97,7 @@ STEP-7: CREATE THE CLOUDWATCH ALARM
 6. Select the SNS topic as the alarm notification action.
 7. Review the configuration and create the alarm.
 Note: The threshold and evaluation settings should match the values configured in the AWS environment. This README does not assume a specific threshold value.
+
 STEP-8: CREATE THE AMAZON SNS TOPIC
 1. Open the Amazon Simple Notification Service (SNS).
 2. Navigate to Topics.
@@ -105,7 +121,8 @@ STEP-10: GENERATE CPU STRESS ON THE EC2 INSTANCE
 3. Allow the test to generate CPU load.
 4. Monitor the CPU utilization metric in CloudWatch.
 5. Observe the CPU utilization increase during the test.
-Only run a stress test on an instance that you are authorized to use. Stop the test after completing the verification.
+Safety note: Only run a stress test on an instance that you are authorized to use. Stop the test after completing the verification.
+
 STEP-11: VERIFY CPU UTILIZATION AND ALARM STATE
 1. Return to the CloudWatch CPU utilization metric.
 2. Observe the CPU utilization graph while the stress test is running.
@@ -118,25 +135,19 @@ STEP-12: VERIFY THE SNS EMAIL NOTIFICATION
 2. Check for the notification sent by Amazon SNS.
 3. Open the email and verify the alarm notification details.
 4. Confirm that the email was received after the CloudWatch alarm was triggered.
-STEP-13:📸 PROJECT SCREENSHOTS
+STEP-13: PROJECT SCREENSHOTS
+The following screenshots are included from the image files uploaded to this repository.
+1. Lambda
 
- 1. Lambda
-![Lambda](./Lambda.png)
+2. Mail
 
- 2. Mail
-![Mail](./mail.png)
+3. S3
 
- 3. S3
-![S3](./S3.png)
+4. SNS
 
- 4. SNS
-![SNS](./sns.png)
+5. CloudFormation Drift
 
- 5. CloudFormation Drift
-![CloudFormation Drift](./CloudFormation-Drifts.png)
-
- 6. CloudFormation Stack
-![CloudFormation Stack](./CloudFormation-stack.png)
+6. CloudFormation Stack
 
 STEP-14: LEARNING OUTCOMES
 - Understanding Amazon EC2 instance management.
